@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebGIS Cafe Rampal Celaket</title>
+
+  <style>
+    :root {
+      --primary: #38bdf8;
+      --secondary: #22c55e;
+      --dark: #020617;
+      --text: #e5e7eb;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: var(--dark);
+      color: var(--text);
+    }
+
+    header {
+      padding: 4rem 8%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    h1 {
+      font-size: 2.6rem;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      line-height: 1.6;
+      color: #cbd5f5;
+      margin-bottom: 2rem;
+    }
+
+    .btn-map {
+      display: inline-block;
+      padding: 0.9rem 2.2rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #000;
+      font-weight: bold;
+      text-decoration: none;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .btn-map:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 20px 40px rgba(56,189,248,0.4);
+    }
+
+    .hero-map {
+      position: relative;
+      height: 380px;
+      border-radius: 20px;
+      background: repeating-linear-gradient(
+        45deg,
+        #020617,
+        #020617 10px,
+        #020617aa 10px,
+        #020617aa 20px
+      );
+      overflow: hidden;
+    }
+
+    .marker {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      background: #38bdf8;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    .marker:nth-child(1) { top: 40%; left: 45%; }
+    .marker:nth-child(2) { top: 55%; left: 60%; animation-delay: .5s; }
+    .marker:nth-child(3) { top: 30%; left: 55%; animation-delay: 1s; }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(56,189,248,0.7); }
+      70% { box-shadow: 0 0 0 18px rgba(56,189,248,0); }
+      100% { box-shadow: 0 0 0 0 rgba(56,189,248,0); }
+    }
+
+    section.profile {
+      padding: 4rem 8%;
+      text-align: center;
+    }
+
+    .profile-card {
+      max-width: 360px;
+      margin: auto;
+      background: #020617;
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 20px 40px rgba(0,0,0,.6);
+    }
+
+    .profile-card img {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 900px) {
+      header { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Peta Tematik Persebaran Cafe<br>Kelurahan Rampal Celaket</h1>
+    <p>
+      Visualisasi spasial interaktif yang menampilkan persebaran cafe di
+      Kelurahan Rampal Celaket untuk mendukung analisis lokasi dan potensi
+      pengembangan kawasan.
+    </p>
+    <a href="index.html#15/-7.9651/112.6397" class="btn-map">Jelajahi Peta</a>
+  </div>
+
+  <div class="hero-map">
+    <div class="marker"></div>
+    <div class="marker"></div>
+    <div class="marker"></div>
+  </div>
+</header>
+
+<section class="profile">
+  <div class="profile-card">
+    <img src="foto.jpeg" alt="Profil" />
+    <h3>Ayub Arya Salman</h3>
+    <p>
+      23201137<br>Institut Asia Malang
+    </p>
+  </div>
+</section>
+
+</body>
+</html>
